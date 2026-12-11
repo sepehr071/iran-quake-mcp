@@ -52,6 +52,6 @@ async def test_emsc(client):
 
 async def test_irsc(client):
     latest = await call(client, "eq_latest", {"min_magnitude": 0, "hours": 720, "source": "irsc"})
-    assert latest["events"] and all(e["source"] == "irsc" for e in latest["events"])
+    assert latest["source"] == "irsc" and latest["events"]
     data = await call(client, "eq_detail", {"event_id": latest["events"][0]["id"]})
-    assert data["id"] == latest["events"][0]["id"] and data["nearby"]
+    assert data["source"] == "irsc" and data["id"] == latest["events"][0]["id"] and data["nearby"]
